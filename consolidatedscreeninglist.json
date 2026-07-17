@@ -24,6 +24,12 @@
             "data_type": "password",
             "required": true,
             "order": 0
+        },
+        "verify_server_cert": {
+            "description": "Verify the Consolidated Screening List server certificate",
+            "data_type": "boolean",
+            "default": true,
+            "order": 1
         }
     },
     "actions": [

@@ -37,6 +37,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         self._state = None
         self._auth_token = None
         self._headers = None
+        self._verify = True
 
     def _process_empty_response(self, response, action_result):
         if response.status_code == 200:
@@ -121,7 +122,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         url = f"{BASE_URL}{endpoint}"
 
         try:
-            r = request_func(url, verify=False, **kwargs)
+            r = request_func(url, verify=self._verify, **kwargs)
         except Exception as e:
             err_message = self._get_error_message_from_exception(e)
             return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err_message}"), resp_json)
@@ -288,6 +289,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         self._state = self.load_state()
         config = self.get_config()
         self._auth_token = config["auth_token"]
+        self._verify = config.get("verify_server_cert", True)
         self._headers = {"Authorization": f"Bearer {self._auth_token}", "Accept": "application/json"}
 
         return phantom.APP_SUCCESS
