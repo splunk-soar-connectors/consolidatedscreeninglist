@@ -1,9 +1,9 @@
 # Consolidated Screening List
 
-Publisher: Splunk Community \
-Connector Version: 2.0.1 \
-Product Vendor: Splunk \
-Product Name: Consolidated Screening List \
+Publisher: Splunk Community <br>
+Connector Version: 2.0.1 <br>
+Product Vendor: Splunk <br>
+Product Name: Consolidated Screening List <br>
 Minimum Product Version: 6.1.1
 
 This app integrates with ConsolidatedScreeningList API that consolidates export screening lists of the Departments of Commerce, State and, the Treasury into a single data feed as an aid to industry in conducting electronic screens of potential parties to regulated transactions, to perform investigative actions
@@ -15,17 +15,18 @@ This table lists the configuration variables required to operate Consolidated Sc
 VARIABLE | REQUIRED | TYPE | DESCRIPTION
 -------- | -------- | ---- | -----------
 **auth_token** | required | password | API Bearer Token |
+**verify_server_cert** | optional | boolean | Verify the Consolidated Screening List server certificate |
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
 [lookup user](#action-lookup-user) - Validate if a specified individual is found in the Consolidated Screening List watchlist
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -40,7 +41,7 @@ No Output
 
 Validate if a specified individual is found in the Consolidated Screening List watchlist
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -94,7 +95,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
