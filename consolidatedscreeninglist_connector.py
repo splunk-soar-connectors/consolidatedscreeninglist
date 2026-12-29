@@ -44,7 +44,10 @@ class ConsolidatedScreeningListConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -75,7 +78,12 @@ class ConsolidatedScreeningListConnector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             err_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. {err_message}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. {err_message}"
+                ),
+                None,
+            )
 
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
@@ -117,7 +125,9 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         url = f"{BASE_URL}{endpoint}"
 
@@ -125,7 +135,12 @@ class ConsolidatedScreeningListConnector(BaseConnector):
             r = request_func(url, verify=self._verify, **kwargs)
         except Exception as e:
             err_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err_message}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. {err_message}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -182,14 +197,20 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return action_result.set_status(phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)), None
+                    return action_result.set_status(
+                        phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)
+                    ), None
 
                 parameter = int(parameter)
             except Exception:
-                return action_result.set_status(phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)
+                ), None
 
             if parameter <= 0:
-                return action_result.set_status(phantom.APP_ERROR, INVALID_NON_ZERO_NON_NEGATIVE_INTEGER_ERR_MSG.format(key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, INVALID_NON_ZERO_NON_NEGATIVE_INTEGER_ERR_MSG.format(key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -198,12 +219,19 @@ class ConsolidatedScreeningListConnector(BaseConnector):
 
         params = {"name": name, "countries": country, "fuzzy_name": fuzzy_name, "size": 100}
         offset = 0
-        response_dict = {"results": [], "search_performed_at": None, "sources_used": None, "total": 0}
+        response_dict = {
+            "results": [],
+            "search_performed_at": None,
+            "sources_used": None,
+            "total": 0,
+        }
         while True:
             if offset:
                 params.update({"offset": offset})
 
-            ret_val, response = self._make_rest_call(LOOKUP_ENDPOINT, action_result, params=params, headers=self._headers)
+            ret_val, response = self._make_rest_call(
+                LOOKUP_ENDPOINT, action_result, params=params, headers=self._headers
+            )
 
             if phantom.is_fail(ret_val):
                 return action_result.get_status(), response_dict
@@ -234,7 +262,9 @@ class ConsolidatedScreeningListConnector(BaseConnector):
                 if offset >= response_dict["total"]:
                     return phantom.APP_SUCCESS, response_dict
             else:
-                return action_result.set_status(phantom.APP_ERROR, "Received unexpected response from the server"), response_dict
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Received unexpected response from the server"
+                ), response_dict
 
     def _handle_lookup_user(self, param):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
@@ -266,7 +296,9 @@ class ConsolidatedScreeningListConnector(BaseConnector):
 
             summary["total_fetched_results"] = len(response["results"])
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while processing response from the server")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error occurred while processing response from the server"
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -290,7 +322,10 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         config = self.get_config()
         self._auth_token = config["auth_token"]
         self._verify = config.get("verify_server_cert", True)
-        self._headers = {"Authorization": f"Bearer {self._auth_token}", "Accept": "application/json"}
+        self._headers = {
+            "Authorization": f"Bearer {self._auth_token}",
+            "Accept": "application/json",
+        }
 
         return phantom.APP_SUCCESS
 
@@ -311,7 +346,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
