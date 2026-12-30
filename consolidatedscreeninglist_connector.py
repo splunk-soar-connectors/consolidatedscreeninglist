@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from consolidatedscreeninglist_consts import *
+import consolidatedscreeninglist_consts as consts
 
 
 class RetVal(tuple):
@@ -129,7 +129,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
                 action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
             )
 
-        url = f"{BASE_URL}{endpoint}"
+        url = f"{consts.BASE_URL}{endpoint}"
 
         try:
             r = request_func(url, verify=self._verify, **kwargs)
@@ -156,23 +156,23 @@ class ConsolidatedScreeningListConnector(BaseConnector):
                     err_code = e.args[0]
                     err_msg = e.args[1]
                 elif len(e.args) == 1:
-                    err_code = ERR_CODE_MSG
+                    err_code = consts.ERR_CODE_MSG
                     err_msg = e.args[0]
             else:
-                err_code = ERR_CODE_MSG
-                err_msg = ERR_MSG_UNAVAILABLE
+                err_code = consts.ERR_CODE_MSG
+                err_msg = consts.ERR_MSG_UNAVAILABLE
         except Exception:
-            err_code = ERR_CODE_MSG
-            err_msg = ERR_MSG_UNAVAILABLE
+            err_code = consts.ERR_CODE_MSG
+            err_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
-            if err_code in ERR_CODE_MSG:
+            if err_code in consts.ERR_CODE_MSG:
                 error_text = f"Error Message: {err_msg}"
             else:
                 error_text = f"Error Code: {err_code}. Error Message: {err_msg}"
         except Exception:
-            self.debug_print(PARSE_ERR_MSG)
-            error_text = PARSE_ERR_MSG
+            self.debug_print(consts.PARSE_ERR_MSG)
+            error_text = consts.PARSE_ERR_MSG
 
         return error_text
 
@@ -180,7 +180,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         self.save_progress(
-            f"Testing the reachability of {BASE_URL}. This action doesn't perform any validation for \
+            f"Testing the reachability of {consts.BASE_URL}. This action doesn't perform any validation for \
                            the asset configuration parameter"
         )
         self.save_progress("Connecting to endpoint")
@@ -198,18 +198,19 @@ class ConsolidatedScreeningListConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)
+                        phantom.APP_ERROR, consts.INVALID_INTEGER_ERR_MSG.format(key)
                     ), None
 
                 parameter = int(parameter)
             except Exception:
                 return action_result.set_status(
-                    phantom.APP_ERROR, INVALID_INTEGER_ERR_MSG.format(key)
+                    phantom.APP_ERROR, consts.INVALID_INTEGER_ERR_MSG.format(key)
                 ), None
 
             if parameter <= 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, INVALID_NON_ZERO_NON_NEGATIVE_INTEGER_ERR_MSG.format(key)
+                    phantom.APP_ERROR,
+                    consts.INVALID_NON_ZERO_NON_NEGATIVE_INTEGER_ERR_MSG.format(key),
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -230,7 +231,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
                 params.update({"offset": offset})
 
             ret_val, response = self._make_rest_call(
-                LOOKUP_ENDPOINT, action_result, params=params, headers=self._headers
+                consts.LOOKUP_ENDPOINT, action_result, params=params, headers=self._headers
             )
 
             if phantom.is_fail(ret_val):
@@ -274,7 +275,7 @@ class ConsolidatedScreeningListConnector(BaseConnector):
         name = param["name"]
         limit = param.get("limit")
         # Validate 'limit' action parameter
-        ret_val, limit = self._validate_integer(action_result, limit, LIMIT_KEY)
+        ret_val, limit = self._validate_integer(action_result, limit, consts.LIMIT_KEY)
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
