@@ -1,7 +1,7 @@
 # Consolidated Screening List
 
 Publisher: Splunk Community <br>
-Connector Version: 3.0.0 <br>
+Connector Version: 3.0.1 <br>
 Product Vendor: Splunk <br>
 Product Name: Consolidated Screening List <br>
 Minimum Product Version: 7.0.0
