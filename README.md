@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 3.0.0 <br>
 Product Vendor: Splunk <br>
 Product Name: Consolidated Screening List <br>
-Minimum Product Version: 6.1.1
+Minimum Product Version: 7.0.0
 
 This app integrates with ConsolidatedScreeningList API that consolidates export screening lists of the Departments of Commerce, State and, the Treasury into a single data feed as an aid to industry in conducting electronic screens of potential parties to regulated transactions, to perform investigative actions
 

@@ -7,7 +7,7 @@
     "logo": "logo_consolidatedscreeninglist.svg",
     "logo_dark": "logo_consolidatedscreeninglist_dark.svg",
     "product_name": "Consolidated Screening List",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2020-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-07-31T17:00:47.599314Z",
     "package_name": "phantom_consolidatedscreeninglist",
     "main_module": "consolidatedscreeninglist_connector.py",
-    "min_phantom_version": "6.1.1",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -320,9 +320,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
