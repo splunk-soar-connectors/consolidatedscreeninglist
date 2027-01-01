@@ -1,4 +1,4 @@
-# File: consolidatedscreeninglist_connector.py
+# This source file is consolidatedscreeninglist_connector.py.
 #
 # Copyright (c) 2020-2026 Splunk Inc.
 #
